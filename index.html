@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Venda de Veículos da Frota | Campanha para Colaboradores</title>
+<meta name="description" content="Veículos da frota disponíveis para compra por colaboradores, com desconto sobre a tabela FIPE.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B2B4B'/><path d='M6 19l2.5-6.5A2 2 0 0 1 10.4 11h11.2a2 2 0 0 1 1.9 1.5L26 19v4a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-1H10v1a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z' fill='white'/><circle cx='10.5' cy='18.5' r='1.6' fill='%23D33136'/><circle cx='21.5' cy='18.5' r='1.6' fill='%23D33136'/></svg>">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="container topo-linha">
+    <div class="marca">
+      <span class="marca-nome">RHI MAGNESITA</span>
+      <span class="marca-sep"></span>
+      <span class="marca-sub">Venda de veículos da frota</span>
+    </div>
+    <div class="prazo" id="prazo"></div>
+  </div>
+  <div class="container hero">
+    <h1>Veículos da frota com desconto para colaboradores</h1>
+    <p>Confira os veículos disponíveis, os preços abaixo da tabela FIPE e o local de retirada. Gostou de algum? Clique em <strong>Tenho interesse</strong> e preencha seus dados.</p>
+    <div class="numeros" id="numeros"></div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="filtros" aria-label="Filtros">
+    <div class="campo busca">
+      <label for="f-busca">Buscar</label>
+      <input id="f-busca" type="search" placeholder="Modelo ou placa" autocomplete="off">
+    </div>
+    <div class="campo">
+      <label for="f-modelo">Modelo</label>
+      <select id="f-modelo"><option value="">Todos</option></select>
+    </div>
+    <div class="campo">
+      <label for="f-local">Local de retirada</label>
+      <select id="f-local"><option value="">Todos</option></select>
+    </div>
+    <div class="campo">
+      <label for="f-ordem">Ordenar por</label>
+      <select id="f-ordem">
+        <option value="preco-asc">Menor preço</option>
+        <option value="preco-desc">Maior preço</option>
+        <option value="desc-desc">Maior desconto</option>
+        <option value="km-asc">Menor km</option>
+        <option value="modelo">Modelo (A–Z)</option>
+      </select>
+    </div>
+    <div class="chips" id="f-cat" role="group" aria-label="Categoria"></div>
+  </section>
+
+  <p class="resultado" id="resultado" aria-live="polite"></p>
+  <section class="grade" id="grade"></section>
+  <p class="vazio" id="vazio" hidden>Nenhum veículo encontrado com esses filtros.</p>
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <p><strong>Como funciona:</strong> a manifestação de interesse não garante a compra. As regras da campanha, os critérios de prioridade e as condições de pagamento seguem a Política de Frotas divulgada no comunicado aos colaboradores. Valores de referência da tabela FIPE de dezembro/2026. A quilometragem é a do último checklist e pode variar até a retirada.</p>
+    <p><strong>Privacidade:</strong> os dados informados no formulário (nome, e-mail, telefone e matrícula) são usados apenas para conduzir esta campanha de venda.</p>
+  </div>
+</footer>
+
+<!-- Detalhes do veículo -->
+<dialog id="dlg-carro" class="dlg dlg-grande" aria-labelledby="dc-titulo">
+  <button class="fechar" data-fechar aria-label="Fechar">×</button>
+  <div class="dc">
+    <div class="galeria">
+      <div class="galeria-principal">
+        <img id="dc-foto" alt="">
+        <button class="nav ant" id="dc-ant" aria-label="Foto anterior">‹</button>
+        <button class="nav prox" id="dc-prox" aria-label="Próxima foto">›</button>
+        <span class="contador" id="dc-cont"></span>
+      </div>
+      <div class="miniaturas" id="dc-minis"></div>
+    </div>
+    <div class="dc-info">
+      <span class="tag" id="dc-cat"></span>
+      <h2 id="dc-titulo"></h2>
+      <p class="placa-linha">Placa <strong id="dc-placa"></strong></p>
+      <div class="precos" id="dc-precos"></div>
+      <dl class="ficha" id="dc-ficha"></dl>
+      <p class="versao" id="dc-versao"></p>
+      <button class="btn btn-primario btn-bloco" id="dc-interesse">Tenho interesse</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Formulário de interesse -->
+<dialog id="dlg-form" class="dlg" aria-labelledby="fm-titulo">
+  <button class="fechar" data-fechar aria-label="Fechar">×</button>
+  <form id="form" novalidate>
+    <h2 id="fm-titulo">Manifestar interesse</h2>
+    <div class="fm-carro" id="fm-carro"></div>
+    <div class="campo"><label for="fm-nome">Nome completo *</label><input id="fm-nome" name="nome" required autocomplete="name" maxlength="120"></div>
+    <div class="campo"><label for="fm-email">E-mail *</label><input id="fm-email" name="email" type="email" required autocomplete="email" maxlength="120"></div>
+    <div class="linha2">
+      <div class="campo"><label for="fm-tel">Telefone (WhatsApp) *</label><input id="fm-tel" name="telefone" type="tel" required autocomplete="tel" inputmode="numeric" placeholder="(31) 99999-9999" maxlength="16"></div>
+      <div class="campo"><label for="fm-mat">Matrícula *</label><input id="fm-mat" name="matricula" required inputmode="numeric" maxlength="20"></div>
+    </div>
+    <label class="aceite"><input type="checkbox" id="fm-aceite" name="aceite" required> <span>Li e aceito os termos da campanha de venda de veículos, conforme a Política de Frotas da empresa.</span></label>
+    <p class="aviso-lgpd">Seus dados serão usados somente para esta campanha.</p>
+    <input type="text" name="site" id="fm-site" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <p class="erro" id="fm-erro" role="alert"></p>
+    <button class="btn btn-primario btn-bloco" type="submit" id="fm-enviar">Enviar manifestação</button>
+  </form>
+  <div class="sucesso" id="fm-ok" hidden>
+    <div class="ok-icone">✓</div>
+    <h2>Interesse registrado!</h2>
+    <p id="fm-ok-txt"></p>
+    <button class="btn btn-secundario" data-fechar>Voltar aos veículos</button>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script src="dados.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
