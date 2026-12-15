@@ -277,5 +277,5 @@
   // ---------- Início ----------
   mostraAba();
   atualizaPrazo(); setInterval(atualizaPrazo, 60000);
-  numeros(); montaFiltros(); render();
+  montaFiltros(); render();
 })();
