@@ -247,7 +247,7 @@
       if (!j.ok) throw new Error(j.erro || 'Falha ao registrar.');
       localStorage.setItem(DADOS_KEY, JSON.stringify(dados));
       enviados.add(c.id); localStorage.setItem(ENVIADOS_KEY, JSON.stringify([...enviados]));
-      $('#fm-ok-txt').innerHTML = `Recebemos seu interesse no <b>${esc(c.modelo)}</b> (placa ${esc(c.placa)}). ${j.duplicado ? 'Você já tinha manifestado interesse neste veículo, então mantivemos o registro anterior.' : 'A equipe responsável entrará em contato pelos dados informados.'}<br><br>Você pode manifestar interesse em outros veículos também.`;
+      $('#fm-ok-txt').innerHTML = `Recebemos seu interesse no <b>${esc(c.modelo)}</b> (placa ${esc(c.placa)}). ${j.duplicado ? 'Você já tinha manifestado interesse neste veículo, então mantivemos o registro anterior.' : 'Após o encerramento das manifestações, se houver mais de um interessado neste veículo, será feito sorteio. O contemplado será avisado por e-mail.'}<br><br>Você pode manifestar interesse em outros veículos também.`;
       form.hidden = true; $('#fm-ok').hidden = false;
       render();
       if ($('#dlg-carro').open) fecha($('#dlg-carro'));
@@ -257,7 +257,25 @@
     }
   });
 
+  // ---------- Abas ----------
+  const ABAS = ['veiculos', 'condicoes', 'regras'];
+  function mostraAba() {
+    const h = location.hash.slice(1);
+    const aba = ABAS.includes(h) ? h : 'veiculos';
+    ABAS.forEach(a => { $('#aba-' + a).hidden = a !== aba; });
+    document.querySelectorAll('.abas a').forEach(a => {
+      if (a.dataset.aba === aba) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (ABAS.includes(h)) {
+      const nav = $('.abas');
+      if (nav.getBoundingClientRect().top < 0) nav.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', mostraAba);
+  $('#regras-prazo').textContent = PRAZO.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' }).replace(',', ' às');
+
   // ---------- Início ----------
+  mostraAba();
   atualizaPrazo(); setInterval(atualizaPrazo, 60000);
   numeros(); montaFiltros(); render();
 })();

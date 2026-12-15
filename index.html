@@ -4,30 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Venda de Veículos da Frota | Campanha para Colaboradores</title>
+<title>Venda de Veículos da Frota | RHI Magnesita e Unidas</title>
 <meta name="description" content="Veículos da frota disponíveis para compra por colaboradores, com desconto sobre a tabela FIPE.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B2B4B'/><path d='M6 19l2.5-6.5A2 2 0 0 1 10.4 11h11.2a2 2 0 0 1 1.9 1.5L26 19v4a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-1H10v1a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z' fill='white'/><circle cx='10.5' cy='18.5' r='1.6' fill='%23D33136'/><circle cx='21.5' cy='18.5' r='1.6' fill='%23D33136'/></svg>">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=2">
 </head>
 <body>
 
 <header class="topo">
   <div class="container topo-linha">
     <div class="marca">
-      <span class="marca-nome">RHI MAGNESITA</span>
+      <span class="marca-nome">RHI MAGNESITA <span class="marca-e">&amp;</span> UNIDAS</span>
       <span class="marca-sep"></span>
       <span class="marca-sub">Venda de veículos da frota</span>
     </div>
     <div class="prazo" id="prazo"></div>
   </div>
   <div class="container hero">
+    <span class="sobretitulo">Campanha em parceria RHI Magnesita e Unidas</span>
     <h1>Veículos da frota com desconto para colaboradores</h1>
     <p>Confira os veículos disponíveis, os preços abaixo da tabela FIPE e o local de retirada. Gostou de algum? Clique em <strong>Tenho interesse</strong> e preencha seus dados.</p>
     <div class="numeros" id="numeros"></div>
   </div>
+  <nav class="container abas" aria-label="Seções do site">
+    <a href="#veiculos" data-aba="veiculos" aria-current="page">Veículos</a>
+    <a href="#condicoes" data-aba="condicoes"><span class="so-pc">Condições de </span>Pagamento</a>
+    <a href="#regras" data-aba="regras">Regras<span class="so-pc"> do programa</span></a>
+  </nav>
 </header>
 
-<main class="container">
+<main class="container painel" id="aba-veiculos">
   <section class="filtros" aria-label="Filtros">
     <div class="campo busca">
       <label for="f-busca">Buscar</label>
@@ -59,9 +65,116 @@
   <p class="vazio" id="vazio" hidden>Nenhum veículo encontrado com esses filtros.</p>
 </main>
 
+<!-- Condições de pagamento (Unidas) -->
+<section class="container painel texto" id="aba-condicoes" hidden aria-labelledby="t-condicoes">
+  <div class="texto-cab">
+    <span class="tag">Definidas pela Unidas</span>
+    <h2 id="t-condicoes">Condições de pagamento</h2>
+    <p>Estas condições são estabelecidas pela locadora Unidas. A negociação, o pagamento e a transferência são feitos diretamente entre o colaborador e a Unidas.</p>
+  </div>
+
+  <div class="destaque">
+    <div class="destaque-icone">★</div>
+    <div>
+      <b>A Unidas paga o IPVA 2027</b> nas compras à vista via PIX e no financiamento interno.
+      <span>Não vale para consórcio nem para financiamento externo.</span>
+    </div>
+  </div>
+
+  <div class="blocos">
+    <article class="bloco">
+      <h3>Formas de pagamento</h3>
+      <ul>
+        <li><b>À vista via PIX</b> (QR code bancário), em até 2 dias corridos.</li>
+        <li><b>Financiamento:</b> a Unidas tem parceria com bancos e também aceita financiamentos e cartas de crédito de bancos indicados pelo comprador.</li>
+      </ul>
+    </article>
+    <article class="bloco">
+      <h3>Preços</h3>
+      <ul>
+        <li>Os preços são baseados no ano/modelo do veículo e na tabela FIPE do mês vigente.</li>
+        <li>Os valores divulgados são referências e podem ser alterados até a desmobilização do veículo.</li>
+      </ul>
+    </article>
+    <article class="bloco">
+      <h3>Custos e entrega</h3>
+      <ul>
+        <li>Os custos de transferência e de frete (quando houver) são do comprador.</li>
+        <li>A entrega do veículo acontece após a confirmação do pagamento e a entrega dos documentos necessários.</li>
+      </ul>
+    </article>
+    <article class="bloco">
+      <h3>Condição dos veículos</h3>
+      <ul>
+        <li>Estão à venda apenas veículos desmobilizados do contrato de locação.</li>
+        <li>Os veículos são vendidos no estado em que se encontram e sem garantia.</li>
+        <li>Condições complementares constam no contrato de compra e venda.</li>
+      </ul>
+    </article>
+    <article class="bloco">
+      <h3>Quem pode comprar</h3>
+      <ul>
+        <li>Condutores, demais colaboradores da RHI Magnesita ou parentes diretos indicados por eles (pais, cônjuges, filhos e irmãos).</li>
+        <li>Limite de 1 (um) veículo por CPF a cada 12 meses.</li>
+        <li>O condutor atual do veículo tem prioridade de compra. Se não tiver interesse, o veículo fica disponível para os demais colaboradores.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- Regras do programa (Política de Frotas) -->
+<section class="container painel texto" id="aba-regras" hidden aria-labelledby="t-regras">
+  <div class="texto-cab">
+    <span class="tag">Política de Frotas · item 12.1</span>
+    <h2 id="t-regras">Regras do programa</h2>
+    <p>Após a desmobilização de veículos da frota, ao final do contrato de locação ou por decisão operacional, os colaboradores podem ter a oportunidade de comprar esses veículos com valores abaixo da tabela de mercado, sempre que a locadora oferecer a venda direta.</p>
+  </div>
+
+  <ol class="passos">
+    <li><b>Escolha e manifeste interesse</b><span>Preencha o formulário do veículo desejado até <b id="regras-prazo">28/12</b>, informando a placa.</span></li>
+    <li><b>Sorteio, se necessário</b><span>Com mais de um interessado no mesmo veículo, há sorteio auditado pela Auditoria Interna, Riscos e Compliance.</span></li>
+    <li><b>Aviso por e-mail</b><span>O contemplado é avisado por e-mail e tem até 2 dias úteis para procurar a locadora e iniciar a negociação.</span></li>
+    <li><b>Compra com a Unidas</b><span>Negociação, pagamento e transferência são feitos diretamente com a locadora.</span></li>
+  </ol>
+
+  <div class="blocos">
+    <article class="bloco">
+      <h3>Condições gerais</h3>
+      <ul>
+        <li>A lista de veículos disponíveis é divulgada com modelo, ano, quilometragem, valor, localidade e fotos.</li>
+        <li>Os veículos são vendidos no estado em que se encontram, sem qualquer intervenção ou garantia da RHI Magnesita ou da locadora.</li>
+        <li>A vistoria, a avaliação e a negociação são de inteira responsabilidade do colaborador interessado.</li>
+      </ul>
+    </article>
+    <article class="bloco">
+      <h3>Participação e processo de compra</h3>
+      <ul>
+        <li>O colaborador interessado deve preencher o formulário oficial informando a placa do veículo desejado.</li>
+        <li>Havendo múltiplos interessados no mesmo veículo, será realizado sorteio auditado pela área de Auditoria Interna, Riscos e Compliance.</li>
+        <li>O contemplado será notificado por e-mail e terá até 2 dias úteis após a notificação para entrar em contato com a locadora.</li>
+        <li>Se o contemplado não concluir a compra, o próximo sorteado será notificado, e assim por diante.</li>
+        <li>A negociação, o pagamento e a transferência ocorrem exclusivamente entre o colaborador e a locadora.</li>
+        <li>Embora a participação seja restrita aos colaboradores, é permitida a transferência do veículo para terceiros que não sejam colaboradores da RHI Magnesita.</li>
+      </ul>
+    </article>
+    <article class="bloco">
+      <h3>Responsabilidades do comprador</h3>
+      <ul>
+        <li>Fazer contato direto com a locadora para negociação e pagamento.</li>
+        <li>Cumprir os prazos e condições acordados.</li>
+        <li>Arcar com os custos de transferência de propriedade, taxas e documentação.</li>
+        <li>Indicar condutor habilitado para assinar os documentos de transferência (CRV).</li>
+        <li>Retirar o veículo no local indicado e assumir total responsabilidade a partir da data da desmobilização.</li>
+      </ul>
+    </article>
+  </div>
+
+  <p class="nota">A RHI Magnesita não participa do processo de venda, não intermedeia negociações e não se responsabiliza por eventuais perdas, custos ou desacordos entre o colaborador e a locadora.</p>
+</section>
+
 <footer class="rodape">
   <div class="container">
-    <p><strong>Como funciona:</strong> a manifestação de interesse não garante a compra. As regras da campanha, os critérios de prioridade e as condições de pagamento seguem a Política de Frotas divulgada no comunicado aos colaboradores. Valores de referência da tabela FIPE de dezembro/2026. A quilometragem é a do último checklist e pode variar até a retirada.</p>
+    <p><strong>Como funciona:</strong> a manifestação de interesse não garante a compra. Havendo mais de um interessado no mesmo veículo, há sorteio auditado. Veja as abas <a href="#regras">Regras do programa</a> e <a href="#condicoes">Condições de pagamento</a>. Valores de referência da tabela FIPE de dezembro/2026, sujeitos a alteração até a desmobilização. A quilometragem é a do último checklist e pode variar até a retirada.</p>
     <p><strong>Privacidade:</strong> os dados informados no formulário (nome, e-mail, telefone e matrícula) são usados apenas para conduzir esta campanha de venda.</p>
   </div>
 </footer>
@@ -103,7 +216,7 @@
       <div class="campo"><label for="fm-tel">Telefone (WhatsApp) *</label><input id="fm-tel" name="telefone" type="tel" required autocomplete="tel" inputmode="numeric" placeholder="(31) 99999-9999" maxlength="16"></div>
       <div class="campo"><label for="fm-mat">Matrícula *</label><input id="fm-mat" name="matricula" required inputmode="numeric" maxlength="20"></div>
     </div>
-    <label class="aceite"><input type="checkbox" id="fm-aceite" name="aceite" required> <span>Li e aceito os termos da campanha de venda de veículos, conforme a Política de Frotas da empresa.</span></label>
+    <label class="aceite"><input type="checkbox" id="fm-aceite" name="aceite" required> <span>Li e aceito as <a href="#regras" target="_blank">regras do programa</a> e as <a href="#condicoes" target="_blank">condições de pagamento</a>, conforme a Política de Frotas da empresa.</span></label>
     <p class="aviso-lgpd">Seus dados serão usados somente para esta campanha.</p>
     <input type="text" name="site" id="fm-site" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
     <p class="erro" id="fm-erro" role="alert"></p>
@@ -117,8 +230,8 @@
   </div>
 </dialog>
 
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <script src="dados.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
