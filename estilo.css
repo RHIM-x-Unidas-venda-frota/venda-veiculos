@@ -32,7 +32,7 @@ img{display:block;max-width:100%}
 .numeros span{font-size:13px;opacity:.75;margin-top:4px}
 
 /* Filtros */
-.filtros{background:var(--card);border-radius:var(--raio);box-shadow:var(--sombra);padding:16px;margin-top:-1px;margin-top:20px;display:grid;grid-template-columns:2fr 1.4fr 1.4fr 1.1fr;gap:12px;align-items:end;position:sticky;top:8px;z-index:5}
+.filtros{background:var(--card);border-radius:var(--raio);box-shadow:var(--sombra);padding:16px;margin-top:-1px;margin-top:20px;display:grid;grid-template-columns:2fr 1.4fr 1.4fr 1.1fr;gap:12px;align-items:end}
 .chips{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:1px solid var(--linha);background:#fff;color:var(--texto);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -160,7 +160,7 @@ img{display:block;max-width:100%}
 .ok-icone{width:64px;height:64px;border-radius:50%;background:var(--verde);color:#fff;font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto}
 
 @media (max-width:900px){
-  .filtros{grid-template-columns:1fr 1fr;position:static}
+  .filtros{grid-template-columns:1fr 1fr}
   .busca{grid-column:1/-1}
   .dc{grid-template-columns:1fr}
   .dlg-grande{max-height:94vh;overflow-y:auto}
